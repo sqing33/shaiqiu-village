@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f4dfb8;
+  font-family: "PingFang SC", "Hiragino Sans GB", "STHeiti", "Songti SC", sans-serif;
+  color: #3b261c;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.title-card {
+  position: fixed;
+  top: 26px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px 12px 14px;
+  background: linear-gradient(135deg, rgba(255, 249, 236, 0.88), rgba(252, 240, 216, 0.78));
+  border: 1px solid rgba(120, 78, 45, 0.28);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(92, 50, 20, 0.14);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.seal {
+  width: 48px;
+  height: 62px;
+  background: #c83524;
+  color: #fff6e5;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  font-family: "Kaiti SC", "STKaiti", "Songti SC", serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  box-shadow: inset 0 0 0 2px rgba(255, 240, 214, 0.55), inset 0 0 0 4px #c83524;
+}
+
+.title-text h1 {
+  margin: 0;
+  font-family: "Kaiti SC", "STKaiti", "Songti SC", serif;
+  font-size: 32px;
+  letter-spacing: 6px;
+  color: #4a2a18;
+  line-height: 1.15;
+}
+
+.title-text p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: #8a5634;
+}
+
+.wind-panel {
+  position: fixed;
+  top: 26px;
+  right: 30px;
+  width: 196px;
+  padding: 12px 16px;
+  background: rgba(255, 249, 236, 0.84);
+  border: 1px solid rgba(120, 78, 45, 0.25);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(92, 50, 20, 0.12);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.wind-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #5a3620;
+}
+
+.wind-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e07b24;
+  box-shadow: 0 0 0 3px rgba(224, 123, 36, 0.2);
+  transition: background 0.2s;
+}
+
+.wind-meter {
+  margin-top: 9px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(150, 102, 60, 0.18);
+  overflow: hidden;
+}
+
+.wind-meter-fill {
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(90deg, #e5a33c, #d94324);
+  border-radius: 3px;
+  transition: width 0.15s linear;
+}
+
+.wind-sub {
+  margin-top: 7px;
+  font-size: 11px;
+  color: #94633e;
+  letter-spacing: 1px;
+}
+
+.control-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 46px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(255, 249, 236, 0.9);
+  border: 1px solid rgba(120, 78, 45, 0.3);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(80, 42, 16, 0.2);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.35s ease;
+}
+
+.preset-group {
+  display: flex;
+  gap: 4px;
+}
+
+.preset-btn,
+.wind-btn {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #5b3822;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.preset-btn:hover {
+  background: rgba(216, 116, 38, 0.14);
+}
+
+.preset-btn.active {
+  background: #b84024;
+  color: #fff7e8;
+  box-shadow: 0 3px 10px rgba(184, 64, 36, 0.32);
+}
+
+.wind-btn {
+  background: #e8932c;
+  color: #fffaf0;
+  font-weight: 600;
+  padding: 9px 20px;
+}
+
+.wind-btn:hover {
+  background: #d97e1d;
+  transform: translateY(-1px);
+}
+
+.wind-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(120, 78, 45, 0.25);
+}
+
+.hint-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: rgba(74, 43, 24, 0.78);
+  background: rgba(255, 248, 232, 0.66);
+  padding: 4px 14px;
+  border-radius: 999px;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+body.ui-hidden .title-card,
+body.ui-hidden .wind-panel,
+body.ui-hidden .control-bar,
+body.ui-hidden .hint-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loading-mask {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #f8e8c8, #f2d29b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  transition: opacity 0.6s ease;
+}
+
+#loading-mask.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-inner {
+  font-family: "Kaiti SC", "STKaiti", "Songti SC", serif;
+  font-size: 26px;
+  letter-spacing: 4px;
+  color: #7a431f;
+}
+
+#error-banner {
+  position: fixed;
+  left: 20px;
+  bottom: 100px;
+  max-width: 640px;
+  padding: 12px 16px;
+  background: rgba(160, 24, 24, 0.92);
+  color: #fff;
+  font-family: monospace;
+  font-size: 12px;
+  border-radius: 6px;
+  z-index: 100;
+  white-space: pre-wrap;
+}
