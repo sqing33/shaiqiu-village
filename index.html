@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280" />
+    <title>山坳晒秋 · 秋日午后三渲二</title>
+    <script type="module" crossorigin src="./assets/index-BMHmq1wH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BCC5GWWd.css">
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <header class="title-card" id="ui-title">
+      <div class="seal">晒秋</div>
+      <div class="title-text">
+        <h1>山坳晒秋</h1>
+        <p>秋日午后 · 白墙青瓦 · 满坡红黄</p>
+      </div>
+    </header>
+
+    <aside class="wind-panel" id="ui-wind-panel">
+      <div class="wind-row">
+        <span class="wind-dot" id="wind-dot"></span>
+        <span id="wind-label">微风拂过</span>
+      </div>
+      <div class="wind-meter"><div class="wind-meter-fill" id="wind-fill"></div></div>
+      <div class="wind-sub" id="wind-sub">辣椒轻翻 · 玉米摇曳</div>
+    </aside>
+
+    <nav class="control-bar" id="ui-controls" aria-label="镜头与风控制">
+      <div class="preset-group">
+        <button class="preset-btn active" data-preset="0" title="快捷键 1">村口全景</button>
+        <button class="preset-btn" data-preset="1" title="快捷键 2">晒场丰秋</button>
+        <button class="preset-btn" data-preset="2" title="快捷键 3">枫院翻椒</button>
+        <button class="preset-btn" data-preset="3" title="快捷键 4">檐下晒秋</button>
+        <button class="preset-btn" data-preset="4" title="快捷键 5">梯田远山</button>
+      </div>
+      <div class="divider"></div>
+      <button class="wind-btn" id="gust-btn" title="吹起一阵秋风（空格键）">起一阵风</button>
+    </nav>
+
+    <footer class="hint-bar" id="ui-hint">
+      左键旋转 · 滚轮缩放 · 右键平移 · 数字键 1–5 切换视角 · 空格起风 · H 隐藏界面
+    </footer>
+
+    <div id="error-banner" hidden></div>
+    <div id="loading-mask"><div class="loading-inner">正在铺开竹匾、晾晒秋色…</div></div>
+
+  </body>
+</html>
